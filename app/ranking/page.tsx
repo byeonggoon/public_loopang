@@ -11,38 +11,53 @@ interface RankItem {
 }
 
 function RankSection({
-  emoji,
   title,
   desc,
   items,
 }: {
-  emoji: string;
   title: string;
   desc: string;
   items: RankItem[];
 }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white/60 p-4 dark:border-gray-800 dark:bg-gray-900/40">
-      <h2 className="text-base font-bold">
-        {emoji} {title}
-      </h2>
-      <p className="mb-3 text-xs text-gray-400">{desc}</p>
-      <ol className="space-y-1">
-        {items.map((it, i) => (
-          <li key={it.url} className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-800/60">
-            <span className={`w-5 shrink-0 text-center text-sm font-bold ${i < 3 ? "text-blue-600 dark:text-blue-400" : "text-gray-400"}`}>
-              {i + 1}
-            </span>
-            <div className="min-w-0 flex-1">
-              <a href={it.url} target="_blank" rel="noopener noreferrer" className="line-clamp-2 text-sm font-medium hover:underline">
-                {it.title}
-              </a>
-              <span className="block truncate text-xs text-gray-400">{it.sub}</span>
-            </div>
-            <span className="shrink-0 text-sm font-semibold text-rose-600 dark:text-rose-400">{it.value}</span>
-          </li>
-        ))}
-      </ol>
+    <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <h3 className="text-[16px] font-bold tracking-[-0.01em]">{title}</h3>
+      <p className="mb-3 mt-0.5 text-[13px] text-subtle">{desc}</p>
+      {items.length === 0 ? (
+        <p className="py-6 text-center text-[14px] text-muted">집계할 공개 자료가 아직 없습니다.</p>
+      ) : (
+        <ol className="divide-y divide-line/70">
+          {items.map((it, i) => (
+            <li key={it.url} className="flex items-start gap-3 py-2.5">
+              <span
+                className={`num w-6 shrink-0 pt-px text-right text-[15px] ${
+                  i < 3 ? "font-extrabold text-ink" : "font-medium text-subtle"
+                }`}
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <a
+                  href={it.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="line-clamp-2 text-[14.5px] font-medium leading-snug decoration-accent/50 decoration-2 underline-offset-4 hover:text-accent hover:underline"
+                >
+                  {it.title}
+                </a>
+                <span className="mt-0.5 block truncate text-[12.5px] text-subtle">{it.sub}</span>
+              </div>
+              <span
+                className={`num shrink-0 pt-px text-right text-[15px] font-bold ${
+                  it.value.startsWith("₩") ? "text-seal" : "text-ink"
+                }`}
+              >
+                {it.value}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }
@@ -81,15 +96,15 @@ export default async function RankingPage() {
 
   return (
     <>
-      <h2 className="text-lg font-bold">🏆 월급루팡 랭킹</h2>
-      <p className="mb-4 mt-1 text-xs text-gray-400">
+      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">월급루팡 랭킹</h2>
+      <p className="mb-5 mt-1.5 max-w-[42rem] text-[14px] leading-relaxed text-muted">
         공개된 정부 출장보고서(BTIS·NABO·선관위·방통위) 기준. 비용·인원·기간이 공개된 건만 집계됩니다.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <RankSection emoji="💰" title="최고 비용 출장" desc="총여비가 가장 큰 출장" items={byCost} />
-        <RankSection emoji="🧮" title="1인당 비용" desc="총여비 ÷ 인원" items={byPerPerson} />
-        <RankSection emoji="👥" title="최다 인원 단체출장" desc="출장 인원이 가장 많은 건" items={byPeople} />
-        <RankSection emoji="📅" title="최장기간 출장" desc="출장 일수가 가장 긴 건" items={byDays} />
+        <RankSection title="최고 비용 출장" desc="총여비가 가장 큰 출장" items={byCost} />
+        <RankSection title="1인당 비용" desc="총여비 ÷ 인원" items={byPerPerson} />
+        <RankSection title="최다 인원 단체출장" desc="출장 인원이 가장 많은 건" items={byPeople} />
+        <RankSection title="최장기간 출장" desc="출장 일수가 가장 긴 건" items={byDays} />
       </div>
     </>
   );

@@ -43,22 +43,28 @@ export default function AgenciesTable({ stats }: { stats: AgencyStat[] }) {
 
   return (
     <>
-    <p className="mb-2 text-xs text-gray-400 sm:hidden">표를 좌우로 넘겨 비용·미공개율을 보세요 →</p>
-    <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
-      <table className="w-full min-w-[640px] whitespace-nowrap text-sm">
-        <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-gray-900">
+    <p className="mb-2 text-[13px] text-subtle sm:hidden">표를 좌우로 넘겨 비용·미공개율을 보세요 →</p>
+    <div className="overflow-x-auto overscroll-x-contain rounded-2xl border border-line bg-surface">
+      <table className="w-full min-w-[640px] whitespace-nowrap text-[14px]">
+        <caption className="sr-only">기관별 해외출장 건수·비용 집계 (헤더 버튼으로 정렬)</caption>
+        <thead className="border-b border-line bg-sunken text-[12.5px] text-muted">
           <tr>
             {COLUMNS.map((c) => (
-              <th key={c.key} className={`px-3 py-2 font-medium ${c.align === "right" ? "text-right" : "text-left"}`}>
+              <th
+                key={c.key}
+                scope="col"
+                aria-sort={sortKey === c.key ? (dir === "asc" ? "ascending" : "descending") : "none"}
+                className={`px-2 py-1 font-medium ${c.align === "right" ? "text-right" : "text-left"}`}
+              >
                 <button
                   type="button"
                   onClick={() => onSort(c.key)}
-                  className={`inline-flex items-center gap-1 transition-colors hover:text-gray-900 dark:hover:text-gray-100 ${
-                    sortKey === c.key ? "text-gray-900 dark:text-gray-100" : ""
+                  className={`inline-flex min-h-10 items-center gap-1 rounded-md px-1.5 transition-colors duration-150 hover:bg-paper hover:text-ink ${
+                    sortKey === c.key ? "font-semibold text-ink" : ""
                   } ${c.align === "right" ? "flex-row-reverse" : ""}`}
                 >
                   {c.label}
-                  <span className="text-[10px]">
+                  <span aria-hidden="true" className="text-[10px]">
                     {sortKey === c.key ? (dir === "asc" ? "▲" : "▼") : "↕"}
                   </span>
                 </button>
@@ -66,22 +72,22 @@ export default function AgenciesTable({ stats }: { stats: AgencyStat[] }) {
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+        <tbody className="divide-y divide-line/70">
           {rows.map((s, i) => (
-            <tr key={s.agency} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-              <td className="px-3 py-2">
-                <span className="mr-2 text-xs font-bold text-gray-400">{i + 1}</span>
+            <tr key={s.agency} className="transition-colors duration-100 hover:bg-sunken/60">
+              <td className="px-3 py-2.5 font-medium">
+                <span className="num mr-2.5 inline-block w-5 text-right text-[12.5px] font-semibold text-subtle">{i + 1}</span>
                 {s.agency}
               </td>
-              <td className="px-3 py-2 text-right text-gray-500">{s.count}건</td>
-              <td className="px-3 py-2 text-right font-semibold text-rose-600 dark:text-rose-400">
+              <td className="num px-3 py-2.5 text-right text-muted">{s.count}건</td>
+              <td className="num px-3 py-2.5 text-right font-bold text-seal">
                 {s.totalCost > 0 ? won(s.totalCost) : "—"}
               </td>
-              <td className="px-3 py-2 text-right text-gray-600 dark:text-gray-300">
+              <td className="num px-3 py-2.5 text-right text-ink">
                 {s.avgPerPerson ? won(s.avgPerPerson) : "—"}
               </td>
-              <td className="px-3 py-2 text-right">
-                <span className={s.undisclosedRate >= 50 ? "font-semibold text-amber-600 dark:text-amber-400" : "text-gray-400"}>
+              <td className="num px-3 py-2.5 text-right">
+                <span className={s.undisclosedRate >= 50 ? "font-semibold text-warn" : "text-subtle"}>
                   {s.undisclosed}건 ({s.undisclosedRate}%)
                 </span>
               </td>

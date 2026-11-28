@@ -63,39 +63,47 @@ export default function FancyDate({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 w-full items-center justify-between rounded-lg border border-gray-300 bg-white px-3 text-sm shadow-sm transition hover:border-gray-400 hover:bg-gray-50 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-gray-700 dark:bg-gray-950 dark:hover:border-gray-600 dark:hover:bg-gray-900"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className={`flex h-11 w-full items-center justify-between rounded-lg border bg-paper px-3 text-[14.5px] transition-[border-color,transform] duration-150 ease-out hover:border-subtle/60 motion-safe:active:scale-[0.98] ${
+          open ? "border-accent" : "border-line"
+        }`}
       >
-        <span className={value ? "text-gray-900 dark:text-gray-100" : "text-gray-400"}>
+        <span className={value ? "num font-medium text-ink" : "text-subtle"}>
           {value || "날짜 선택"}
         </span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 text-gray-400">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="h-4 w-4 text-subtle">
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <path d="M16 2v4M8 2v4M3 10h18" strokeLinecap="round" />
         </svg>
       </button>
 
       {open && (
-        <div className="absolute z-30 mt-1.5 w-64 rounded-xl border border-gray-200 bg-white p-3 shadow-xl ring-1 ring-black/5 dark:border-gray-700 dark:bg-gray-900 dark:ring-white/10">
+        <div
+          role="dialog"
+          aria-label="날짜 선택"
+          className="pop-in absolute z-30 mt-1.5 w-72 rounded-xl border border-line bg-surface p-3 shadow-[0_12px_32px_-8px_rgb(20_33_61/0.25)]"
+        >
           {/* 월 이동 헤더 */}
           <div className="mb-2 flex items-center justify-between">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
-              className="flex h-7 w-7 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="flex h-9 w-9 items-center justify-center rounded-md text-muted transition-[background-color,transform] duration-100 hover:bg-sunken hover:text-ink motion-safe:active:scale-[0.94]"
               aria-label="이전 달"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="h-4 w-4">
                 <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="text-sm font-semibold">{view.y}년 {view.m + 1}월</span>
+            <span className="num text-[14.5px] font-bold" aria-live="polite">{view.y}년 {view.m + 1}월</span>
             <button
               type="button"
               onClick={() => shiftMonth(1)}
-              className="flex h-7 w-7 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="flex h-9 w-9 items-center justify-center rounded-md text-muted transition-[background-color,transform] duration-100 hover:bg-sunken hover:text-ink motion-safe:active:scale-[0.94]"
               aria-label="다음 달"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="h-4 w-4">
                 <path d="m9 18 6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
@@ -104,7 +112,7 @@ export default function FancyDate({
           {/* 요일 */}
           <div className="grid grid-cols-7 gap-0.5 text-center text-xs">
             {WEEKDAYS.map((w, i) => (
-              <div key={w} className={`py-1 font-medium ${i === 0 ? "text-rose-500" : i === 6 ? "text-blue-500" : "text-gray-400"}`}>
+              <div key={w} aria-hidden="true" className={`py-1 font-medium ${i === 0 ? "text-seal" : i === 6 ? "text-accent" : "text-subtle"}`}>
                 {w}
               </div>
             ))}
@@ -118,16 +126,18 @@ export default function FancyDate({
                 <button
                   key={iso}
                   type="button"
+                  aria-label={`${view.y}년 ${view.m + 1}월 ${day}일`}
+                  aria-pressed={selected}
                   onClick={() => {
                     setValue(iso);
                     setOpen(false);
                   }}
-                  className={`flex h-8 items-center justify-center rounded-md text-sm transition-colors ${
+                  className={`num flex h-9 items-center justify-center rounded-md text-[14px] transition-[background-color,transform] duration-100 motion-safe:active:scale-[0.92] ${
                     selected
-                      ? "bg-blue-600 font-semibold text-white"
+                      ? "bg-accent font-semibold text-accent-ink"
                       : isToday
-                        ? "font-semibold text-blue-600 ring-1 ring-inset ring-blue-300 dark:text-blue-400"
-                        : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                        ? "font-semibold text-accent ring-1 ring-inset ring-accent/40 hover:bg-sunken"
+                        : "text-ink hover:bg-sunken"
                   }`}
                 >
                   {day}
@@ -137,14 +147,14 @@ export default function FancyDate({
           </div>
 
           {/* 지우기 */}
-          <div className="mt-2 flex justify-end border-t border-gray-100 pt-2 dark:border-gray-800">
+          <div className="mt-2 flex justify-end border-t border-line pt-2">
             <button
               type="button"
               onClick={() => {
                 setValue("");
                 setOpen(false);
               }}
-              className="rounded-md px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+              className="min-h-9 rounded-md px-3 text-[13px] text-muted transition-colors duration-100 hover:bg-sunken hover:text-ink"
             >
               지우기
             </button>

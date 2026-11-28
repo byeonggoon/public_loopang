@@ -23,20 +23,29 @@ export default function Pagination({
 }) {
   if (totalPages <= 1) return null;
   const linkCls =
-    "rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-gray-700";
+    "inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-4 text-[14.5px] font-medium text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-sunken motion-safe:active:scale-[0.97]";
   const disabledCls = "pointer-events-none opacity-40";
+  const prevOff = page <= 1;
+  const nextOff = page >= totalPages;
 
   return (
-    <nav className="mt-8 flex items-center justify-center gap-3">
-      <a href={buildHref(params, page - 1)} className={`${linkCls} ${page <= 1 ? disabledCls : ""}`}>
+    <nav aria-label="페이지" className="mt-10 flex items-center justify-center gap-4">
+      <a
+        href={buildHref(params, page - 1)}
+        aria-disabled={prevOff || undefined}
+        tabIndex={prevOff ? -1 : undefined}
+        className={`${linkCls} ${prevOff ? disabledCls : ""}`}
+      >
         이전
       </a>
-      <span className="text-sm text-gray-500">
-        {page} / {totalPages}
+      <span className="num text-[14px] text-muted" aria-current="page">
+        <span className="font-semibold text-ink">{page}</span> / {totalPages}
       </span>
       <a
         href={buildHref(params, page + 1)}
-        className={`${linkCls} ${page >= totalPages ? disabledCls : ""}`}
+        aria-disabled={nextOff || undefined}
+        tabIndex={nextOff ? -1 : undefined}
+        className={`${linkCls} ${nextOff ? disabledCls : ""}`}
       >
         다음
       </a>

@@ -35,16 +35,27 @@ export default async function Home({
       <Toolbar params={params} />
 
       {result.error && (
-        <div className="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-seal/30 bg-seal-wash p-4 text-[14px] leading-relaxed text-seal">
           데이터를 불러오지 못했습니다: {result.error}
+          <span className="mt-1 block text-muted">잠시 뒤 새로고침해 보세요.</span>
         </div>
       )}
 
       {!result.error && (
         <>
-          <p className="mb-3 text-sm text-gray-500">총 {result.total.toLocaleString()}건</p>
+          <p className="mb-3 text-[14px] text-muted" aria-live="polite">
+            총 <span className="num font-semibold text-ink">{result.total.toLocaleString()}</span>건
+          </p>
           {result.rows.length === 0 ? (
-            <p className="py-12 text-center text-gray-400">검색 결과가 없습니다.</p>
+            <div className="rounded-xl border border-dashed border-line px-4 py-14 text-center">
+              <p className="text-[15px] font-semibold text-ink">조건에 맞는 기록이 없습니다.</p>
+              <p className="mt-1 text-[14px] text-muted">
+                검색어를 줄이거나 소스를 &lsquo;전체&rsquo;로 바꿔 보세요.{" "}
+                <a href="/" className="font-medium text-accent underline underline-offset-4">
+                  조건 초기화
+                </a>
+              </p>
+            </div>
           ) : (
             <div className="grid gap-3">
               {result.rows.map((row) => (

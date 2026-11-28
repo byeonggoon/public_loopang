@@ -45,7 +45,11 @@ export default function FancySelect({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 w-full items-center justify-between rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-900 shadow-sm transition hover:border-gray-400 hover:bg-gray-50 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:hover:border-gray-600 dark:hover:bg-gray-900"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className={`flex h-11 w-full items-center justify-between rounded-lg border bg-paper px-3 text-[14.5px] font-medium text-ink transition-[border-color,background-color,transform] duration-150 ease-out hover:border-subtle/60 motion-safe:active:scale-[0.98] ${
+          open ? "border-accent" : "border-line"
+        }`}
       >
         <span className="truncate">{selected?.label}</span>
         <svg
@@ -53,7 +57,8 @@ export default function FancySelect({
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
-          className={`ml-1 h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200 ${
+          aria-hidden="true"
+          className={`ml-1 h-4 w-4 shrink-0 text-subtle transition-transform duration-200 ease-out ${
             open ? "rotate-180" : ""
           }`}
         >
@@ -64,7 +69,7 @@ export default function FancySelect({
       {open && (
         <ul
           role="listbox"
-          className="absolute z-30 mt-1.5 max-h-64 w-full origin-top overflow-auto rounded-xl border border-gray-200 bg-white p-1 shadow-xl ring-1 ring-black/5 dark:border-gray-700 dark:bg-gray-900 dark:ring-white/10"
+          className="pop-in absolute z-30 mt-1.5 max-h-64 w-full overflow-auto overscroll-contain rounded-xl border border-line bg-surface p-1 shadow-[0_12px_32px_-8px_rgb(20_33_61/0.25)]"
         >
           {options.map((o) => {
             const active = o.value === value;
@@ -78,10 +83,8 @@ export default function FancySelect({
                     setValue(o.value);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
-                    active
-                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-                      : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+                  className={`flex min-h-10 w-full items-center justify-between rounded-lg px-3 text-[14.5px] transition-colors duration-100 ${
+                    active ? "bg-accent/10 font-semibold text-accent" : "text-ink hover:bg-sunken"
                   }`}
                 >
                   <span className="truncate">{o.label}</span>
@@ -91,6 +94,7 @@ export default function FancySelect({
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={2.5}
+                      aria-hidden="true"
                       className="ml-2 h-4 w-4 shrink-0"
                     >
                       <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />

@@ -2,22 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 디자인 토큰 — RGB 채널로 적어 Tailwind 투명도(bg-accent/10 등)를 쓸 수 있게 한다. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: 244 246 248; /* #F4F6F8 */
+  --surface: 255 255 255;
+  --sunken: 236 240 244; /* #ECF0F4 */
+  --ink: 20 33 61; /* #14213D */
+  --muted: 71 84 103; /* #475467  7.0:1 on paper */
+  --subtle: 94 106 125; /* #5E6A7D  5.1:1 on paper */
+  --line: 215 221 229; /* #D7DDE5 */
+  --accent: 11 87 168; /* #0B57A8  6.6:1 on white */
+  --accent-ink: 255 255 255;
+  --seal: 176 32 24; /* #B02018  6.6:1 on white */
+  --seal-wash: 253 236 234;
+  --ok: 4 108 78; /* #046C4E */
+  --ok-wash: 226 245 236;
+  --warn: 160 82 0; /* #A05200 */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --paper: 13 19 30; /* #0D131E */
+    --surface: 20 28 42; /* #141C2A */
+    --sunken: 27 37 54;
+    --ink: 230 234 240;
+    --muted: 176 187 202;
+    --subtle: 141 154 173; /* 6.3:1 on paper */
+    --line: 39 51 71;
+    --accent: 125 177 240; /* #7DB1F0 */
+    --accent-ink: 10 22 40;
+    --seal: 255 138 122; /* #FF8A7A */
+    --seal-wash: 58 26 26;
+    --ok: 110 212 165;
+    --ok-wash: 18 48 38;
+    --warn: 245 180 90;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    touch-action: manipulation;
+  }
+  #main {
+    scroll-margin-top: 1rem;
+  }
+  body {
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-family: theme("fontFamily.sans");
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 키보드 포커스만 링을 보여준다 */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.2);
+  }
 }
 
 @layer utilities {
@@ -27,6 +72,11 @@ body {
   /* 픽셀아트 로고를 선명하게 */
   .pixelated {
     image-rendering: pixelated;
+  }
+  /* 금액·날짜·순위 숫자 폭을 맞춰 세로로 줄이 서게 */
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -44,12 +94,32 @@ body {
 .monkey-logo {
   animation: monkey-bob 3s ease-in-out infinite;
 }
-.monkey-logo:hover {
-  animation: monkey-wiggle 0.5s ease-in-out infinite;
+@media (hover: hover) and (pointer: fine) {
+  .monkey-logo:hover {
+    animation: monkey-wiggle 0.5s ease-in-out infinite;
+  }
 }
+
+/* 드롭다운·달력 팝오버 등장 — 트리거 쪽에서 자라나듯 */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-in {
+  transform-origin: top;
+  animation: pop-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .monkey-logo,
   .monkey-logo:hover {
     animation: none;
   }
+  /* 움직임만 빼고 불투명도 페이드는 남긴다 */
+  .pop-in {
+    animation: fade-in 120ms ease;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
 }
